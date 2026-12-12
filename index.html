@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA — Phone Shop</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Michroma&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+  <div class="loader">
+    <div class="loader-count"><span id="loadCount">0</span>%</div>
+    <div class="loader-word"><span>N</span><span>O</span><span>V</span><span>A</span></div>
+    <div class="loader-bar"><i id="loadBar"></i></div>
+  </div>
+
+  <header class="header" id="header">
+    <a href="#home" class="logo"><i></i>NOVA</a>
+    <input type="checkbox" id="navToggle" class="nav-toggle">
+    <nav class="nav">
+      <a href="#phones">Phones</a>
+      <a href="#featured">Featured</a>
+      <a href="#trade">Trade-in</a>
+      <a href="#why">Why us</a>
+    </nav>
+    <div class="header-right">
+      <button class="icon-btn" id="likedBtn" aria-label="Liked phones">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></svg>
+        <b id="likedCount">0</b>
+      </button>
+      <button class="cart-btn" id="cartOpen">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7L4 7Z" /><path d="M9 7V5a3 3 0 0 1 6 0v2" /></svg>
+        Cart <b id="cartCount">0</b>
+      </button>
+      <label for="navToggle" class="burger"><span></span><span></span></label>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-gradient"></div>
+      <p class="hero-kicker"><span>Phone shop</span><span>Tashkent</span><span>Since 2018</span></p>
+
+      <div class="hero-stage">
+        <h1 class="hero-word" id="heroWord">NOVA</h1>
+        <div class="hero-phone">
+          <img src="https://images.unsplash.com/photo-1744646356398-ffb3a3cdb70f?w=900&q=80" alt="Smartphone showing its screen and back">
+        </div>
+        <div class="hero-sticker"><b>0%</b><span>installments</span></div>
+      </div>
+
+      <div class="hero-row">
+        <p class="hero-text">New and refurbished phones with real warranty, honest prices and delivery across Tashkent the same day.</p>
+        <div class="hero-buttons">
+          <a href="#phones" class="btn btn-light">Shop phones</a>
+          <a href="#trade" class="btn btn-outline">Trade in your phone</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="tape">
+      <div class="tape-track">
+        <span>Same day delivery</span><i></i><span>12 month warranty</span><i></i><span>Trade-in</span><i></i><span>0% installments</span><i></i><span>Original only</span><i></i>
+        <span>Same day delivery</span><i></i><span>12 month warranty</span><i></i><span>Trade-in</span><i></i><span>0% installments</span><i></i><span>Original only</span><i></i>
+      </div>
+    </div>
+
+    <section class="section" id="phones">
+      <div class="shop-head">
+        <h2 class="big-title reveal">THE<br><em>phones</em></h2>
+        <div class="shop-side reveal">
+          <p>Twelve phones we trust. Every one is checked by our team before it goes in the box.</p>
+          <div class="chips" id="chips">
+            <button class="chip active" data-brand="all">All</button>
+            <button class="chip" data-brand="Apple">Apple</button>
+            <button class="chip" data-brand="Samsung">Samsung</button>
+            <button class="chip" data-brand="Google">Google</button>
+            <button class="chip" data-brand="Xiaomi">Xiaomi</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar reveal">
+        <label class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input type="text" id="searchInput" placeholder="Search phones">
+        </label>
+        <div class="select" id="sortBox">
+          <button class="select-btn"><span>Popular</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></button>
+          <div class="select-menu">
+            <button data-sort="popular">Popular</button>
+            <button data-sort="low">Price: low to high</button>
+            <button data-sort="high">Price: high to low</button>
+            <button data-sort="new">Newest first</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-grid" id="phoneGrid"></div>
+      <p class="empty" id="emptyState" hidden>No phones found. Try another word.</p>
+    </section>
+
+    <section class="featured" id="featured">
+      <div class="featured-word" aria-hidden="true">PRO</div>
+      <div class="featured-photo reveal">
+        <img src="https://images.unsplash.com/photo-1727093493838-5a5f2da03b65?w=1000&q=80" alt="Back of a titanium smartphone with three cameras">
+      </div>
+      <div class="featured-info">
+        <p class="eyebrow reveal">Phone of the month</p>
+        <h2 class="featured-title reveal">iPhone 16 Pro</h2>
+        <p class="featured-text reveal">Titanium body, a 48 MP camera that sees in the dark and a battery that lasts the whole day.</p>
+
+        <div class="option reveal">
+          <p>Color: <b id="colorName">Natural</b></p>
+          <div class="colors" id="colors">
+            <button class="active" data-color="Natural" style="--c: #c9c2b4"></button>
+            <button data-color="Black" style="--c: #3a3a3c"></button>
+            <button data-color="White" style="--c: #eeeeec"></button>
+            <button data-color="Desert" style="--c: #c6a585"></button>
+          </div>
+        </div>
+
+        <div class="option reveal">
+          <p>Storage</p>
+          <div class="storage" id="storage">
+            <button class="active" data-extra="0">128 GB</button>
+            <button data-extra="100">256 GB</button>
+            <button data-extra="300">512 GB</button>
+            <button data-extra="500">1 TB</button>
+          </div>
+        </div>
+
+        <div class="option reveal">
+          <p>Pay in parts</p>
+          <div class="storage" id="months">
+            <button data-months="1" class="active">Full</button>
+            <button data-months="3">3 mo</button>
+            <button data-months="6">6 mo</button>
+            <button data-months="12">12 mo</button>
+          </div>
+        </div>
+
+        <div class="featured-buy reveal">
+          <div>
+            <b id="featuredPrice">$999</b>
+            <span id="monthly">one payment</span>
+          </div>
+          <button class="btn btn-dark" id="featuredAdd">Add to cart</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="brutal">
+      <div class="brutal-line" id="lineOne">NEW. FAST.</div>
+      <div class="brutal-line outline" id="lineTwo">YOURS.</div>
+      <div class="sticker s-1 reveal-pop"><img src="https://images.unsplash.com/photo-1749953680449-1cc7c85c7946?w=400&q=75" alt="Pink phone"></div>
+      <div class="sticker s-2 reveal-pop"><img src="https://images.unsplash.com/photo-1781120199763-b54062c1270d?w=400&q=75" alt="Green phone"></div>
+      <div class="sticker s-3 reveal-pop"><img src="https://images.unsplash.com/photo-1738830251513-a7bfef4b53c6?w=400&q=75" alt="Grey phone"></div>
+      <p class="brutal-note reveal">* charger and case<br>are on us.</p>
+    </section>
+
+    <section class="trade" id="trade">
+      <div class="trade-left">
+        <p class="eyebrow light reveal">Trade-in</p>
+        <h2 class="mask-title reveal">OLD<br>FOR NEW</h2>
+        <p class="trade-text reveal">Bring your old phone and pay less for a new one. Choose the model and condition to see the price right now.</p>
+      </div>
+
+      <div class="trade-card reveal">
+        <p class="field-label">Your phone</p>
+        <div class="select select-light" id="modelBox">
+          <button class="select-btn"><span>iPhone 13</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></button>
+          <div class="select-menu">
+            <button data-model="420">iPhone 13</button>
+            <button data-model="520">iPhone 14</button>
+            <button data-model="300">iPhone 12</button>
+            <button data-model="380">Galaxy S22</button>
+            <button data-model="250">Pixel 7</button>
+            <button data-model="150">Other phone</button>
+          </div>
+        </div>
+
+        <p class="field-label">Condition</p>
+        <div class="condition" id="condition">
+          <button data-rate="1">Like new</button>
+          <button data-rate="0.8" class="active">Good</button>
+          <button data-rate="0.5">Scratched</button>
+          <button data-rate="0.25">Broken screen</button>
+        </div>
+
+        <div class="trade-result">
+          <span>You get up to</span>
+          <b id="tradeValue">$336</b>
+        </div>
+        <button class="btn btn-accent btn-full" id="tradeBtn">Book a free check</button>
+      </div>
+    </section>
+
+    <section class="section why" id="why">
+      <div class="why-top">
+        <p class="eyebrow reveal">Why NOVA</p>
+        <h2 class="big-title reveal">HONEST<br><em>phones</em></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z" /><path d="m9 12 2 2 4-4" /></svg>
+          <h3>12 month warranty</h3>
+          <p>Every phone, new or refurbished, comes with our own warranty and free repair.</p>
+        </div>
+        <div class="why-card reveal">
+          <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" /><circle cx="7" cy="18" r="2" /><circle cx="17" cy="18" r="2" /></svg>
+          <h3>Same day delivery</h3>
+          <p>Order before 16:00 and the courier brings your phone in Tashkent today.</p>
+        </div>
+        <div class="why-card reveal">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18M7 15h3" /></svg>
+          <h3>0% installments</h3>
+          <p>Split the price into 3, 6 or 12 months without extra fees.</p>
+        </div>
+      </div>
+      <div class="numbers">
+        <div class="reveal"><b data-count="18400">0</b><span>phones sold</span></div>
+        <div class="reveal"><b data-count="4.9" data-decimal="1">0</b><span>average rating</span></div>
+        <div class="reveal"><b data-count="8">0</b><span>years in Tashkent</span></div>
+      </div>
+    </section>
+
+    <section class="news">
+      <h2 class="news-word reveal">STAY<br>CHARGED</h2>
+      <form class="news-form reveal" id="newsForm">
+        <p>Get new arrivals and deals once a week.</p>
+        <div>
+          <input type="text" id="newsEmail" placeholder="Your email">
+          <button class="btn btn-dark" type="submit">Subscribe</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#home" class="logo"><i></i>NOVA</a>
+    <p>Amir Temur street 42, Tashkent · +998 71 300 42 42</p>
+    <p>Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a></p>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h3>Your cart</h3>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <ul class="cart-list" id="cartList"></ul>
+    <div class="drawer-foot">
+      <div class="free-line"><i id="freeFill"></i></div>
+      <p class="free-text" id="freeText">Free case with orders over $500</p>
+      <div class="total-row"><span>Total</span><b id="cartTotal">$0</b></div>
+      <button class="btn btn-dark btn-full" id="checkout">Checkout</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="alert" id="alert">
+    <div class="alert-box">
+      <div class="alert-icon"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6" /></svg></div>
+      <h3 id="alertTitle">Done</h3>
+      <p id="alertText"></p>
+      <button class="btn btn-dark" id="alertOk">Okay</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
